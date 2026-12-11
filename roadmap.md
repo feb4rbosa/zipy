@@ -7,3 +7,4 @@
 
 - [x] Assinar PDF local: janela dedicada, desenho, posicionamento, download e nota legal.
 - [x] Adicionar assinatura digitada com três fontes e encurtar o botão de entrada.
+- [x] Adicionar PDF → Markdown 100% local, com estrutura inteligente, download UTF-8 e cópia rápida.

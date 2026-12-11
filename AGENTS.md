@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- PDF tools run fully in the browser (pdf-lib, pdfjs-dist, jszip) in src/lib/pdf-ops.ts, imported lazily so SSR never loads them.
+- PDF tools run fully in the browser (pdf-lib, pdfjs-dist, jszip) in src/lib/pdf-ops.ts and src/lib/pdf-markdown.ts, imported lazily so SSR never loads them.
 - Home flows send Word/Excel → PDF to iLoveAPI (officepdf) through src/lib/iloveapi.functions.ts and PDF → Word to ConvertAPI through src/lib/convertapi.functions.ts. Each reads its server secrets, and Auto and manual flows share cloudEngine/runPlan routing. No key → silent local fallback. The legacy /ferramenta pages still use ConvertAPI with a localStorage key.
 - Home is a single no-scroll screen with flow pills (src/lib/convert.ts: FLOWS, planFor, runPlan); format detected by extension in Auto.
 - Themes light/dark/orange are classes on <html> (.dark, .orange) set by src/lib/theme.ts.
