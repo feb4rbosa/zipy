@@ -15,7 +15,7 @@ O **Zipy** é uma aplicação web minimalista e responsiva (PWA) inspirada na fl
 - **Tratamento Inteligente de Dados (CSV):** Exportação automática com codificação **UTF-8 BOM** (preservando acentos no Excel) e seletor de delimitador (`;` ou `,`).
 - **Assinatura Rápida de PDF:** Ferramenta integrada para desenhar ou digitar assinaturas caligráficas e aplicá-las direto no documento pelo celular ou PC.
 - **Processamento em Lote e Atalhos:** Suporte a múltiplos arquivos simultâneos (`.zip`), upload via `Ctrl+V` e download automático.
-- **Arquitetura Híbrida e Privacidade (LGPD):** Planilhas, imagens e extrações para Markdown são processados 100% localmente no navegador (*client-side*), enquanto documentos Office utilizam integração segura via API com descarte automático.
+- **Arquitetura Híbrida e Privacidade (LGPD):** Planilhas, imagens, junção/assinatura de PDFs e extrações para Markdown são processados 100% localmente no navegador (*client-side*). Documentos Office (`PDF ↔ Word` e `Excel → PDF`) passam por **Edge Functions** no backend com chaves protegidas via *Secrets*, aviso prévio ao usuário e solicitação de exclusão imediata após o download.
 - **PWA Instalável:** Pode ser instalado na tela inicial do smartphone ou desktop e receber arquivos via compartilhamento nativo.
 
 ---
@@ -23,12 +23,13 @@ O **Zipy** é uma aplicação web minimalista e responsiva (PWA) inspirada na fl
 ## 🛠️ Tecnologias e Ferramentas Utilizadas
 - **Frontend:** React, TypeScript, Tailwind CSS, Vite PWA
 - **Processamento Local:** SheetJS (`xlsx`), `pdf-lib`, `pdfjs-dist`, `jszip`
-- **Integrações Cloud:** Edge Functions, ConvertAPI, iLoveAPI
+- **Backend & Segurança:** Edge Functions (Secrets), ConvertAPI, iLoveAPI
 - **Prototipação & IA:** Lovable + Engenharia de Prompt
 
 ---
 
 ## 📌 Atualizações (Changelog)
+- **v1.2:** Blindagem de credenciais via Edge Functions (*Secrets*), chamada de exclusão imediata de arquivos temporários pós-conversão, avisos de transferência internacional e adequação completa à LGPD e Termos de Uso.
 - **v1.1:** Adicionada conversão **PDF → Markdown (`.md`)** rodando 100% *client-side* via `pdfjs-dist` e otimizações de indexação (SEO).
 - **v1.0:** Lançamento oficial com suporte a `PDF ↔ Word`, `Excel ↔ CSV`, `Excel → PDF`, `Imagens → PDF`, `Juntar PDF` e assinatura rápida.
 
