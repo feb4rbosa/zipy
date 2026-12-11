@@ -31,9 +31,11 @@ use the editor.
 
 ## Project rules
 - PDF tools run fully in the browser (pdf-lib, pdfjs-dist, jszip) in src/lib/pdf-ops.ts and src/lib/pdf-markdown.ts, imported lazily so SSR never loads them.
-- Home flows send Word/Excel → PDF to iLoveAPI (officepdf) through src/lib/iloveapi.functions.ts and PDF → Word to ConvertAPI through src/lib/convertapi.functions.ts. Each reads its server secrets, and Auto and manual flows share cloudEngine/runPlan routing. No key → silent local fallback. The legacy /ferramenta pages still use ConvertAPI with a localStorage key.
+- Home flows send Word/Excel → PDF to iLoveAPI (officepdf) through src/lib/iloveapi.functions.ts and PDF → Word to ConvertAPI through src/lib/convertapi.functions.ts. Each reads its server secrets, and Auto and manual flows share cloudEngine/runPlan routing. No key → silent local fallback. The legacy /ferramenta pages call the same server functions; no API key ever lives in the browser.
 - Home is a single no-scroll screen with flow pills (src/lib/convert.ts: FLOWS, planFor, runPlan); format detected by extension in Auto.
 - Themes light/dark/orange are classes on <html> (.dark, .orange) set by src/lib/theme.ts.
 - PWA: vite-plugin-pwa generateSW (/sw.js) registered only from src/lib/pwa.ts with preview/dev guards; public/share-target.js (importScripts) handles the manifest share_target POST /compartilhar and stashes files in the zipy-share cache for the home page.
 - Tool catalog lives in src/lib/tools.ts; one dynamic route /ferramenta/$id renders every tool.
+- iLoveAPI tasks are deleted (DELETE /v1/task/{task}) in a finally block right after download; ConvertAPI runs with StoreFile=false so nothing is stored.
 - Upload rules (15 MB, allowed extensions/MIME, 3 s cooldown, name sanitizing) live in src/lib/guard.ts and are reused by the iLoveAPI server function validator — one source of truth for client and server.
+- External-route consent (LGPD) is gated in one place: src/lib/convert.ts flowSendsToCloud decides which flows render src/components/app/CloudNotice.tsx, and handle() in src/routes/index.tsx refuses to run any job whose plan isCloud until the user confirms — Auto is decided per file.
