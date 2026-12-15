@@ -1,10 +1,5 @@
 # Roadmap
-- [x] Unificar Auto e fluxos manuais nos mesmos motores de conversão.
-- [x] Usar ConvertAPI para PDF → Word com CONVERT_API_SECRET e fallback local sem chave.
-- [x] Manter Word/Excel → PDF na iLoveAPI e atualizar o selo de nuvem.
-- [ ] Validar PDF → Word real: bloqueado pela ConvertAPI (401; exige API Token válido).
-- [x] Validar Word → PDF real após a mudança de roteamento.
-
-- [x] Assinar PDF local: janela dedicada, desenho, posicionamento, download e nota legal.
-- [x] Adicionar assinatura digitada com três fontes e encurtar o botão de entrada.
-- [x] Adicionar PDF → Markdown 100% local, com estrutura inteligente, download UTF-8 e cópia rápida.
+- [x] Botão “Abrir / Compartilhar STL” visível junto ao download no Arquivo Pronto e Histórico recente, somente com suporte nativo; 118 testes aprovados e conferência no navegador com suporte simulado, recusado e ausente, em celular e desktop, além de PDF sem botão STL. Motor geométrico intacto.
+- [x] Privacidade e Termos com data 15/12/2026 e cláusulas preservadas; descrições de SEO já mencionam conversão gratuita de Imagem para STL (3D), conferidas na página.
+- [ ] Abertura em Bambu Handy/Creality Cloud/Drive: aguarda teste em celular real; o ambiente confirma somente a chamada de compartilhamento com suporte simulado.
+- [ ] Validar PDF → Word real: aguarda API Token válido da ConvertAPI (retorno 401 na verificação anterior).
